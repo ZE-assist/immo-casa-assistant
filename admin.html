@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prospects Immo Casa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏠 Prospects Immo Casa</h1>
+
+    <div id="prospects"></div>
+
+    <script>
+
+        async function loadProspects() {
+
+            const response = await fetch("http://localhost:3000/prospects");
+
+            const prospects = await response.json();
+
+            let html = "";
+
+            prospects.forEach((p) => {
+
+                html += `
+                    <div class="card">
+
+                        <div class="title">
+                            🟢 Nouveau Prospect
+                        </div>
+
+                        <p><b>Prénom :</b> ${p.prenom}</p>
+
+                        <p><b>Nom :</b> ${p.nom}</p>
+
+                        <p><b>Téléphone :</b> ${p.telephone}</p>
+
+                        <p><b>Lieu :</b> ${p.lieu}</p>
+
+                        <p><b>Budget :</b> ${p.budget}</p>
+
+                        <p><b>Type :</b> ${p.type}</p>
+
+                        <p><b>Projet :</b> ${p.operation}</p>
+
+                    </div>
+                `;
+            });
+
+            document.getElementById("prospects").innerHTML = html;
+        }
+
+        loadProspects();
+
+    </script>
+
+</body>
+</html>

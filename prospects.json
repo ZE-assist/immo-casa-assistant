@@ -1,0 +1,71 @@
+[
+  {
+    "prenom": "el",
+    "nom": "el",
+    "telephone": "0987654321",
+    "lieu": "californie",
+    "type": "Appartement",
+    "operation": "Achat",
+    "budget": "2 000 000 à 3 000 000 DH"
+  },
+  {
+    "prenom": "zak",
+    "nom": "el",
+    "telephone": "0987654321",
+    "lieu": "aaa",
+    "type": "Bureau",
+    "operation": "Location",
+    "budget": "3 000 à 5 000 DH"
+  },
+  {
+    "prenom": "alo",
+    "nom": "aloalo",
+    "telephone": "0987654321",
+    "lieu": "californie",
+    "type": "Villa",
+    "operation": "Achat",
+    "budget": "1 000 000 à 2 000 000 DH"
+  },
+  {
+    "prenom": "zakaria",
+    "nom": "el k",
+    "telephone": "0987654321",
+    "lieu": "californie",
+    "type": "Villa",
+    "operation": "Achat",
+    "budget": "2 000 000 à 3 000 000 DH"
+  },
+  {
+    "prenom": "zakaria",
+    "nom": "ellll",
+    "telephone": "0778549382",
+    "email": "zakaria.eljai@outlook.fr",
+    "lieu": "californie",
+    "type": "Villa",
+    "operation": "Achat",
+    "budget": "1 000 000 à 2 000 000 DH",
+    "date": "10/06/2026 12:43:42"
+  },
+  {
+    "prenom": "",
+    "nom": "",
+    "telephone": "",
+    "email": "",
+    "lieu": "",
+    "type": "Appartement",
+    "operation": "Location",
+    "budget": "Moins de 3 000 DH",
+    "date": "10/06/2026 12:57:52"
+  },
+  {
+    "prenom": "",
+    "nom": "",
+    "telephone": "",
+    "email": "",
+    "lieu": "",
+    "type": "Appartement",
+    "operation": "Location",
+    "budget": "Moins de 3 000 DH",
+    "date": "10/06/2026 12:57:53"
+  }
+]

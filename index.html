@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Immo Casa Assistant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f3f4f6;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chat-container{
+    width:95%;
+    max-width:700px;
+    height:85vh;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    background:#0f766e;
+    color:white;
+    padding:20px;
+}
+
+.header h2{
+    margin-bottom:5px;
+}
+
+.header p{
+    font-size:14px;
+    opacity:0.9;
+}
+
+.chat-box{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    background:#f8fafc;
+}
+
+.message{
+    margin-bottom:15px;
+    display:flex;
+}
+
+.bot{
+    justify-content:flex-start;
+}
+
+.user{
+    justify-content:flex-end;
+}
+
+.bubble{
+    max-width:75%;
+    padding:14px;
+    border-radius:15px;
+    line-height:1.5;
+}
+
+.bot .bubble{
+    background:white;
+    border:1px solid #e5e7eb;
+}
+
+.user .bubble{
+    background:#0f766e;
+    color:white;
+}
+
+.input-zone{
+    padding:15px;
+    border-top:1px solid #e5e7eb;
+    display:flex;
+    gap:10px;
+}
+
+input, select{
+    flex:1;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    background:#0f766e;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:14px 22px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#115e59;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h2>🏡 Immo Casa Assistant</h2>
+        <p>Trouvez le bien qui vous correspond</p>
+    </div>
+
+    <div id="chat" class="chat-box">
+        <div class="message bot">
+            <div class="bubble">
+                Cliquez sur Envoyer pour commencer votre recherche.
+            </div>
+        </div>
+    </div>
+
+    <div id="inputZone" class="input-zone">
+        <input id="message" placeholder="Votre réponse...">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+
+</div>
+
+<script>
+let operationChoisie = "";
+
+function addMessage(text,type){
+    const chat = document.getElementById("chat");
+
+    chat.innerHTML += `
+        <div class="message ${type}">
+            <div class="bubble">
+                ${text}
+            </div>
+        </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function showTextInput(){
+    document.getElementById("inputZone").innerHTML = `
+        <input id="message" placeholder="Votre réponse...">
+        <button onclick="sendMessage()">Envoyer</button>
+    `;
+}
+
+function showSelect(options){
+    let html = `<select id="message">`;
+
+    options.forEach(option => {
+        html += `<option value="${option}">${option}</option>`;
+    });
+
+    html += `
+        </select>
+        <button onclick="sendMessage()">Envoyer</button>
+    `;
+
+    document.getElementById("inputZone").innerHTML = html;
+}
+
+async function sendMessage(){
+    const input = document.getElementById("message");
+    const message = input.value;
+
+    addMessage(message,"user");
+
+    const response = await fetch("/message",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            message
+        })
+    });
+
+    const data = await response.json();
+
+    addMessage(data.reply,"bot");
+
+    if(data.reply.toLowerCase().includes("type de bien")){
+        showSelect([
+            "Appartement",
+            "Villa",
+            "Maison",
+            "Terrain",
+            "Bureau",
+            "Commerce"
+        ]);
+    }
+
+    else if(data.reply.toLowerCase().includes("achat ou une location")){
+        showSelect([
+            "Location",
+            "Achat"
+        ]);
+    }
+
+    else if(data.reply.toLowerCase().includes("budget d'achat")){
+        showSelect([
+            "Moins de 500 000 DH",
+            "500 000 à 1 000 000 DH",
+            "1 000 000 à 2 000 000 DH",
+            "2 000 000 à 3 000 000 DH",
+            "Plus de 3 000 000 DH"
+        ]);
+    }
+
+    else if(data.reply.toLowerCase().includes("budget de location")){
+        showSelect([
+            "Moins de 3 000 DH",
+            "3 000 à 5 000 DH",
+            "5 000 à 8 000 DH",
+            "8 000 à 12 000 DH",
+            "12 000 à 20 000 DH",
+            "Plus de 20 000 DH"
+        ]);
+    }
+
+    else{
+        showTextInput();
+    }
+}
+</script>
+
+</body>
+</html>
